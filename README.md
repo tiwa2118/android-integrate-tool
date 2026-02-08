@@ -74,3 +74,46 @@ MIT License
 }
 ```
 必要に応じてパスの値やtoolの格納場所を編集してください。
+
+---
+## How to
+
+### Sign
+APK / AAB に署名を付与する機能です。
+keystore を指定し、パスワード・エイリアスを入力したうえで、対象ファイルを選択して署名できます。
+- Select Keystore: keystore（.jks / .keystore）を選択
+- Keystore Password: keystore のパスワード
+- Key Alias: 署名に使用するエイリアス
+- Select File: 署名対象の APK / AAB を選択
+- Sign File: 署名を実行
+- Verify Signature: 署名の検証結果を表示
+
+![Tool UI of sign](images/01_sign.png)
+
+---
+
+### APK Analyze
+APK を選択して「Analyze」を押すと、アプリの基本情報を解析して表示します。
+-	package / appName
+-	versionName / versionCode
+-	minSdk / targetSdk
+-	permissions
+-	manifest の基本構造
+
+![Tool UI of apk analyze](images/02_apk_analyze.png)
+
+必要に応じて「Detail analyze」を ON にすると、Activity / Service / Receiver / Provider の一覧も取得できます。
+
+---
+
+### AAB Analyze
+AAB を選択して「Analyze AAB」を押すと、bundletool を利用して内部の AndroidManifest を展開し、アプリの基本情報とコンポーネントを解析します。
+- package / version
+- minSdk / targetSdk
+- permissions
+- launchable-activity
+- Activity / Receiver / Provider の一覧
+
+![Tool UI of apk analyze](images/03_aab_analyze.png)
+
+APK 解析と同じ形式で結果が表示されるため、AAB でも同様にアプリ構造を確認できます。
