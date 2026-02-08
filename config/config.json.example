@@ -1,0 +1,8 @@
+{
+  "javaPath": "tools/jbr/bin/java.exe",
+  "apksignerJarPath": "tools/buildtools_35.0.0/lib/apksigner.jar",
+  "jarsignerPath": "tools/jbr/bin/jarsigner.exe",
+  "aaptPath": "tools/buildtools_35.0.0/aapt2.exe",
+  "keytoolPath": "tools/jbr/bin/keytool.exe",
+  "bundletoolPath": "tools/bundletool/bundletool-all-1.17.2.jar"
+}
