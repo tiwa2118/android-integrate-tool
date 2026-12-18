@@ -7,11 +7,13 @@ import subprocess
 import re
 
 from config import load_tool_path, save_tool_path
+from pages.file_drop import FileDropMixin
 
-class ApkAnalyzePage(QWidget):
+class ApkAnalyzePage(FileDropMixin, QWidget):
     def __init__(self):
         super().__init__()
         self.initUI()
+        self.setup_file_drop({".apk": self.apk_input})
     
     def initUI(self):
         layout = QVBoxLayout()

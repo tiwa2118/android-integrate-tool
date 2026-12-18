@@ -5,12 +5,13 @@ from PyQt5.QtWidgets import (
 from pages.sign_page import SignPage
 from pages.apk_analyze_page import ApkAnalyzePage
 from pages.aab_analyze_page import AABAnalyzePage
+from version import __version__
 
 
 class MainWindow(QWidget):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Android Integrated Tool")
+        self.setWindowTitle(f"Android Integrated Tool (v{__version__})")
         self.setGeometry(100, 100, 900, 600)
 
         self.initUI()

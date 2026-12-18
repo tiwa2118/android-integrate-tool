@@ -6,11 +6,18 @@ from pathlib import Path
 
 from signer import sign_file, verify_signature
 from config import load_tool_path
+from pages.file_drop import FileDropMixin
 
-class SignPage(QWidget):
+class SignPage(FileDropMixin, QWidget):
     def __init__(self):
         super().__init__()
         self.initUI()
+        self.setup_file_drop({
+            ".jks": self.keystore_input,
+            ".keystore": self.keystore_input,
+            ".apk": self.file_input,
+            ".aab": self.file_input
+        })
 
     def initUI(self):
         layout = QVBoxLayout()
@@ -64,7 +71,7 @@ class SignPage(QWidget):
     def select_keystore(self):
         options = QFileDialog.Options()
         file, _ = QFileDialog.getOpenFileName(self, "Select Keystore File", "",
-                                              "Keystore Files (*.jks);;All Files (*)", options=options)
+                                              "Keystore Files (*.jks *.keystore);;All Files (*)", options=options)
         if file:
             self.keystore_input.setText(file)
 

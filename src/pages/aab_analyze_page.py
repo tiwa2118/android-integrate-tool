@@ -8,13 +8,15 @@ import subprocess
 import xml.etree.ElementTree as ET
 
 from config import load_tool_path, save_tool_path
+from pages.file_drop import FileDropMixin
 
 flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
 
-class AABAnalyzePage(QWidget):
+class AABAnalyzePage(FileDropMixin, QWidget):
     def __init__(self):
         super().__init__()
         self.initUI()
+        self.setup_file_drop({".aab": self.aab_input})
     
     def initUI(self):
         layout = QVBoxLayout()
